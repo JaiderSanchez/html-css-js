@@ -1,0 +1,113 @@
+/* ==========================================
+   Responsive Styles & Media Queries
+   ========================================== */
+
+/* Pantallas Medianas (Tablets y Laptops pequeñas) */
+@media screen and (max-width: 768px) {
+  .glass-container {
+    width: 90%;
+    max-width: 380px;
+    padding: 30px 25px;
+  }
+
+  .blob-1 {
+    width: 250px;
+    height: 250px;
+    top: 5%;
+    left: 5%;
+  }
+
+  .blob-2 {
+    width: 260px;
+    height: 260px;
+    bottom: 5%;
+    right: 5%;
+  }
+
+  .blob-3 {
+    display: none; /* Ocultamos el blob central para evitar sobrecargar la pantalla */
+  }
+}
+
+/* Pantallas Pequeñas (Móviles) */
+@media screen and (max-width: 480px) {
+  body {
+    padding: 20px;
+  }
+
+  .glass-container {
+    width: 100%;
+    padding: 25px 20px;
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .auth-form h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .input-group {
+    margin-bottom: 18px;
+  }
+
+  .input-group input {
+    padding: 12px 38px;
+    font-size: 0.9rem;
+  }
+
+  .input-group i:first-child {
+    left: 12px;
+    font-size: 1.1rem;
+  }
+
+  .toggle-pass {
+    right: 12px;
+    font-size: 1.1rem;
+  }
+
+  .input-group label {
+    left: 38px;
+    font-size: 0.85rem;
+  }
+
+  .form-options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .btn-submit {
+    padding: 11px;
+    font-size: 0.95rem;
+  }
+
+  .switch-text {
+    font-size: 0.8rem;
+  }
+
+  .blob-1 {
+    width: 200px;
+    height: 200px;
+  }
+
+  .blob-2 {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+/* Teléfonos muy pequeños o vista horizontal con altura reducida */
+@media screen and (max-height: 600px) {
+  body {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 30px 15px;
+  }
+
+  .glass-container {
+    margin: auto;
+  }
+}

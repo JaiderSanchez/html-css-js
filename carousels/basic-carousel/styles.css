@@ -1,0 +1,118 @@
+/* Quita espacios por defecto para que el diseño se vea parejo en todos lados */
+/* Removes default spacing so the layout looks consistent across browsers */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f3f4f6; /* Fondo suave para que el carrusel destaque / Soft backdrop so the carousel stands out */
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.carousel-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 24px auto;
+    background-color: #ffffff;
+    border-radius: 16px; /* Esquinas redondeadas al marco / Rounded corners on the frame */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); /* Sombra suave para dar profundidad / Soft shadow for depth */
+
+    /* Esconde las imágenes que están fuera del área visible */
+    /* Hides slides sitting outside the visible area */
+    overflow: hidden;
+}
+
+.carousel {
+    display: flex; /* Alinea las diapositivas en fila / Lines up slides in a row */
+    transition: transform 0.5s ease-in-out; /* Hace suave el movimiento / Makes movement smooth */
+}
+
+.carousel-item {
+    min-width: 100%; /* Cada diapositiva ocupa todo el ancho del carrusel / Each slide takes full width */
+    position: relative;
+    padding: 16px; /* Pequeño respiro alrededor de la foto / Small breathing room around the image */
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 460px;
+
+    /* "contain" muestra la foto completa sin recortarla / "contain" shows the full image without cropping */
+    object-fit: contain;
+    display: block;
+}
+
+.carousel-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(17, 24, 39, 0.65);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%; /* Botones circulares más limpios / Cleaner circular buttons */
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, transform 0.2s;
+    z-index: 10;
+}
+
+.carousel-button:hover {
+    background: rgba(17, 24, 39, 0.9);
+    transform: translateY(-50%) scale(1.06); /* Ligero aumento al pasar el mouse / Slight zoom on hover */
+}
+
+.carousel-button-prev {
+    left: 16px;
+}
+
+.carousel-button-next {
+    right: 16px;
+}
+
+.content-indicators {
+    position: absolute;
+    background: rgba(17, 24, 39, 0.6);
+    padding: 8px 14px;
+    border-radius: 999px;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%; /* Hace que el elemento sea un círculo / Makes the element a circle */
+    background-color: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.indicator:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Resalta el puntito de la diapositiva que está activa ahora mismo */
+/* Highlights the dot for the currently active slide */
+.indicator.active {
+    width: 24px; /* Se vuelve un pequeño óvalo para notar fácil la posición / Turns into a pill so position is easy to spot */
+    border-radius: 999px;
+    background-color: #ffffff;
+}
+
+/* Ajuste de altura en pantallas pequeñas / Height tweak for smaller screens */
+@media (max-width: 640px) {
+    .carousel-item img {
+        height: 300px;
+    }
+}
